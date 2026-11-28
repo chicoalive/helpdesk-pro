@@ -37,8 +37,12 @@ public class SecurityConfig {
         this.securityFilter = securityFilter;
     }
 
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    private com.helpdeskpro.backend.demo.PublicDemoGuard publicDemoGuard;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        if(publicDemoGuard!=null){http.addFilterAfter(publicDemoGuard,org.springframework.security.web.access.intercept.AuthorizationFilter.class);http.authorizeHttpRequests(a->a.requestMatchers(HttpMethod.GET,"/healthz").permitAll());}
         return http
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())

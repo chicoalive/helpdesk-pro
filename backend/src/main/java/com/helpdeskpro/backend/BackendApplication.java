@@ -9,6 +9,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class BackendApplication {
 
     public static void main(String[] args) {
+        if(args.length>0 && java.util.Set.of("recover-admin","provision-admin").contains(args[0]) && Boolean.parseBoolean(System.getenv("APP_PUBLIC_DEMO_ENABLED"))){
+            System.err.println("Comandos de manutenção não estão disponíveis na demonstração pública.");System.exit(64);return;
+        }
         if (args.length == 1 && "recover-admin".equals(args[0])) {
             int status=1;
             try {
