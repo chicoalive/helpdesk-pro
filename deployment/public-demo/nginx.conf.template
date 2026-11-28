@@ -1,0 +1,63 @@
+worker_processes 1;
+pid /tmp/nginx.pid;
+error_log /dev/stderr warn;
+events { worker_connections 128; }
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log off;
+    server_tokens off;
+    client_body_temp_path /tmp/client-body;
+    proxy_temp_path /tmp/proxy;
+    fastcgi_temp_path /tmp/fastcgi;
+    uwsgi_temp_path /tmp/uwsgi;
+    scgi_temp_path /tmp/scgi;
+    limit_req_zone $binary_remote_addr zone=auth:1m rate=6r/m;
+    limit_req_zone $binary_remote_addr zone=api:1m rate=5r/s;
+    limit_req_status 429;
+    server {
+        listen ${PORT};
+        root /app/html;
+        index index.html;
+        client_max_body_size 3m;
+        client_body_timeout 15s;
+        keepalive_timeout 15s;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header X-Frame-Options DENY always;
+        add_header Strict-Transport-Security 'max-age=31536000' always;
+        add_header Permissions-Policy 'camera=(), microphone=(), geolocation=()' always;
+        add_header X-Environment public-demo always;
+        add_header Cache-Control no-store always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+        location = /robots.txt { return 200 "User-agent: *\nDisallow: /\n"; }
+        location ~* ^/(api/)?(swagger-ui|v3/api-docs|actuator|h2-console|internal|maintenance|recover-admin|provision-admin)(/|\.|$) { return 404; }
+        location ~ /\. { return 404; }
+        location = /healthz { proxy_pass http://127.0.0.1:8081/healthz; proxy_set_header Host $http_host; }
+        location ~ ^/api/auth/(login|password-recovery|password-reset)$ {
+            client_max_body_size 4k;
+            limit_req zone=auth burst=12 nodelay;
+            rewrite ^/api/(.*)$ /$1 break;
+            proxy_pass http://127.0.0.1:8081;
+            proxy_set_header Host $http_host;
+            proxy_set_header Connection '';
+            proxy_read_timeout 30s;
+        }
+        location ~ ^/api/tickets/[0-9]+/attachment$ {
+            limit_req zone=api burst=15 nodelay;
+            rewrite ^/api/(.*)$ /$1 break;
+            proxy_pass http://127.0.0.1:8081;
+            proxy_set_header Host $http_host;
+            proxy_read_timeout 30s;
+        }
+        location /api/ {
+            client_max_body_size 32k;
+            limit_req zone=api burst=15 nodelay;
+            proxy_pass http://127.0.0.1:8081/;
+            proxy_set_header Host $http_host;
+            proxy_set_header Connection '';
+            proxy_read_timeout 30s;
+        }
+        location / { try_files $uri $uri/ /index.html; }
+    }
+}

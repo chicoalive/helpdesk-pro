@@ -1,5 +1,8 @@
 name: CI
 
+permissions:
+  contents: read
+
 on:
   push:
     branches:
@@ -55,6 +58,9 @@ jobs:
       - name: Install Frontend Dependencies
         run: cd frontend && npm ci
 
+      - name: Audit Frontend Dependencies
+        run: cd frontend && npm audit --audit-level=high
+
       - name: Run Frontend Tests
         run: cd frontend && npm test -- --watch=false
 
@@ -69,3 +75,17 @@ jobs:
       - name: Validate operational scripts and Windows authorization guards
         shell: pwsh
         run: ./ops/Tests/Operations.Tests.ps1
+
+  public-demo-isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build dedicated demo image (no publishing)
+        run: docker build -f deployment/public-demo/Dockerfile -t meu-assistente-ti:15.1-demo .
+      - name: Exercise demo with PostgreSQL, 512 MiB and 0.1 CPU on loopback
+        shell: pwsh
+        run: ./deployment/public-demo/Test-PublicDemo.ps1

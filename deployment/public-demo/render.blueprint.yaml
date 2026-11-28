@@ -1,0 +1,40 @@
+# Import only AFTER explicit authorization. No database/account is created here.
+services:
+  - type: web
+    name: meu-assistente-ti-demo
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./deployment/public-demo/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /healthz
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod,public-demo
+      - key: APP_PUBLIC_DEMO_ENABLED
+        value: 'true'
+      - key: APP_SEED_DEMO_ENABLED
+        value: 'false'
+      - key: PUBLIC_DEMO_DEPLOYMENT_ID
+        sync: false
+      - key: PUBLIC_DEMO_ORIGIN
+        fromService:
+          type: web
+          name: meu-assistente-ti-demo
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_DEMO_DB_URL
+        sync: false
+      - key: PUBLIC_DEMO_DB_USER
+        sync: false
+      - key: PUBLIC_DEMO_DB_PASSWORD
+        sync: false
+      - key: PUBLIC_DEMO_JWT_SECRET
+        sync: false
+      - key: PUBLIC_DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_DEMO_TECHNICIAN_PASSWORD
+        sync: false
+      - key: PUBLIC_DEMO_REQUESTER_PASSWORD
+        sync: false
