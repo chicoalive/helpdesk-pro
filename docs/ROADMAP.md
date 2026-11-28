@@ -2,9 +2,9 @@
 
 Registro técnico da evolução incremental do projeto **HelpDesk Pro**, organizado por etapas de implementação e validação.
 
-## Estado atual — Etapa 14
+## Estado atual — Preparação da Etapa 15.1
 
-**Atualização 26/11/2026:** 14.2.1–14.2.5 homologadas; Flyway V1–V11, 516 testes backend e 250 frontend aprovados. [Rotinas, contingência e resultados](HOMOLOGACAO-14.2.5.md). Etapa 15 e chatbot suspensos. As contagens históricas abaixo representam seus respectivos checkpoints.
+**Atualização 28/11/2026:** preparação da demonstração 15.1 autorizada, separada da instalação principal. [Hospedagem e implantação](IMPLANTACAO-DEMONSTRACAO.md), [homologação 15.1](HOMOLOGACAO-15.1.md). A criação de recursos externos e a publicação pública aguardam autorização expressa. Vídeo, LinkedIn e chatbot não iniciados. V1–V11 preservadas; V11.1 exclusiva do perfil demonstrativo. Os números abaixo são checkpoints históricos.
 
 As Etapas **14.1A (instalação segura)**, **14.1B (gestão de contas e sessões)** e **14.1C (recuperação e redefinição de senhas)** estão implementadas e homologadas. Identidade pública: **Meu Assistente TI**. Suítes completas: **238 backend + 214 frontend**, sem falhas ou testes pulados na validação com PostgreSQL isolado.
 
@@ -14,7 +14,7 @@ O bootstrap administrativo padrão descrito no histórico abaixo foi substituíd
 - [Continuidade administrativa e limites da contingência](CONTINUIDADE-ADMINISTRATIVA.md).
 - [Etapa 14.2](PLANO-14.2.md), com 14.2.1–14.2.5 homologadas.
 
-A Etapa 15, incluindo publicação externa e empregabilidade, permanece suspensa. Os registros a seguir descrevem a evolução histórica e podem conter comportamentos posteriormente substituídos.
+Apenas a preparação 15.1 foi autorizada nesta retomada. Publicação externa exige aprovação; as demais ações da Etapa 15 permanecem suspensas. Os registros a seguir descrevem a evolução histórica e podem conter comportamentos posteriormente substituídos.
 
 ---
 
@@ -116,3 +116,7 @@ Atribuição e transferência implementadas conforme [homologação 14.2.2](HOMO
 ## Atualização de 26/11/2026 — 14.2.5
 
 [Homologação empresarial](HOMOLOGACAO-14.2.5.md): jornada completa em laboratório, backup/restauração de dados e sequências, parada e retomada controladas, recuperação administrativa local assinada e auditada, 516 testes backend, 250 frontend e onze verificações operacionais Windows. V11 aditiva; contas, senhas, anexo e histórico principais preservados. [Guia operacional](GUIA-OPERACIONAL.md) e [continuidade administrativa](CONTINUIDADE-ADMINISTRATIVA.md) atualizados. Ensaio com 2.011 chamados totais e até oito requisições simultâneas, sem extrapolar capacidade. A Etapa 14.2 está concluída nos limites do relatório; nenhuma nova política comercial, Etapa 15 ou chatbot foi implementado.
+
+## Atualização de 28/11/2026 — Preparação 15.1
+
+Imagem Docker independente com Angular/Nginx e Spring Boot, destinada ao Render Free com PostgreSQL Neon Free; pesquisa de limites atuais e alternativas documentada. Bootstrap fictício explícito, TLS JDBC verificado, CORS exato, prontidão transacional, limites de recursos/armazenamento, ferramentas internas bloqueadas e credenciais DPAPI fora do Git. Instalação principal e identidade visual preservadas. Publicação da aplicação não realizada; condicionada à autorização e homologação do endereço externo. Consulte [o relatório](HOMOLOGACAO-15.1.md).

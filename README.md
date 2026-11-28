@@ -58,7 +58,7 @@ Sistema full stack para gestão de chamados de suporte técnico, administração
 - **Trilha de auditoria consistente:** registros gerados exclusivamente dentro das transações reais de atribuição de técnico, mudança de status e solução.
 - **Docker Compose Full Stack e perfil de produção seguro:** build multi-stage para backend (JDK 21 → JRE 21 Alpine) e frontend (Node 24 Alpine → Nginx Alpine), exigência explícita de `JWT_SECRET`, configuração de CORS por variável de ambiente e demonstração somente por ativação explícita, separada da instalação real.
 - **Pipeline de CI no GitHub Actions:** execução automatizada da suíte de testes do backend e testes/build do frontend a cada `push` ou `pull_request` na branch `main`.
-- **766 testes automatizados:** cobertura abrangente de regras de negócio, segurança, contratos REST, componentes, guards e serviços.
+- **794 testes automatizados:** cobertura abrangente de regras de negócio, segurança, contratos REST, componentes, guards e serviços.
 
 ---
 
@@ -110,9 +110,9 @@ stateDiagram-v2
 
 ## Testes e qualidade
 
-- **Backend:** **516 testes aprovados** (testes unitários com JUnit 5 / Mockito e testes de integração com `@SpringBootTest`, `MockMvc` e bancos **H2** e **PostgreSQL real isolado**).
+- **Backend:** **544 testes aprovados** (testes unitários com JUnit 5 / Mockito e testes de integração com `@SpringBootTest`, `MockMvc` e bancos **H2** e **PostgreSQL real isolado**).
 - **Frontend:** **250 testes aprovados** distribuídos em 24 arquivos (Vitest + Angular TestBed).
-- **Total:** **766 testes automatizados** passando.
+- **Total:** **794 testes automatizados** passando.
 - **Integração Contínua:** o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) valida automaticamente os testes do backend, os testes unitários do frontend e o build de produção em cada `push` e `pull_request` para `main`.
 
 ---
@@ -246,22 +246,11 @@ Esta etapa preserva as contas antigas e suas senhas. Se ainda houver contas com
 credenciais conhecidas, mantenha o acesso ao sistema restrito até tratar essas
 credenciais em uma intervenção autorizada.
 
-## Credenciais de demonstração
+## Demonstração independente — 15.1
 
-A demonstração é desabilitada por padrão. Para ativá-la, use uma cópia separada
-do projeto com configuração própria, banco vazio e um nome de projeto Compose
-distinto. Em seu arquivo de ambiente, defina `APP_SEED_DEMO_ENABLED=true` antes
-de iniciar os serviços. Se os ambientes estiverem ativos ao mesmo tempo, use
-portas publicadas distintas. A demonstração cria as contas abaixo e pode
-restaurar o perfil e a senha dessas contas ao reiniciar:
+A preparação usa Render Free + Neon Free, banco exclusivo, dados fictícios e segredos fortes por instalação. Não habilite o seed legado para hospedagem pública. O ambiente principal e sua configuração permanecem separados.
 
-| Perfil | Nome | E-mail | Senha |
-| :--- | :--- | :--- | :--- |
-| **Administrador (`ADMIN`)** | Administrador Sistema | `admin@helpdesk.com` | `123` |
-| **Técnico (`TECHNICIAN`)** | Ana Tecnica | `ana@helpdesk.com` | `123` |
-| **Solicitante (`REQUESTER`)** | Carlos Solicitante | `carlos@helpdesk.com` | `123` |
-
-> ⚠️ *Nota: credenciais exclusivas para ambiente de demonstração e avaliação técnica.*
+Consulte [implantação, custos e autorização](docs/IMPLANTACAO-DEMONSTRACAO.md) e [homologação real](docs/HOMOLOGACAO-15.1.md). Publicar código no GitHub não publica a aplicação. Criação de recursos externos e deploy público dependem de autorização explícita.
 
 ---
 
@@ -317,7 +306,7 @@ O responsável deve guardar a credencial em armazenamento protegido e manter o c
 
 O Compose publica portas somente em `127.0.0.1`; a instalação não é publicada na rede. Demonstração permanece explicitamente desabilitada no modelo de ambiente.
 
-Para executar todos os 516 testes do backend, disponibilize uma instância PostgreSQL **descartável e separada do principal**, com permissão de criar bancos. Configure, somente no ambiente do processo:
+Para executar todos os 544 testes do backend, disponibilize uma instância PostgreSQL **descartável e separada do principal**, com permissão de criar bancos. Configure, somente no ambiente do processo:
 
 - `HELPDESK_DISPOSABLE_TEST_PG_URL`: JDBC do banco descartável de controle.
 - `HELPDESK_DISPOSABLE_TEST_PG_USER` e `HELPDESK_DISPOSABLE_TEST_PG_PASSWORD`.
@@ -342,10 +331,10 @@ Mantidos os prazos de 4/24/72 horas corridas, com medição persistida nas novas
 
 ## Etapa 14.2.4 — Ativos e anexos
 
-Cadastro e edição de equipamentos com código normalizado, unicidade no PostgreSQL, controle de versão e auditoria transacional. Exclusão física bloqueada para preservar o histórico. PNG/JPEG de até **2.097.152 bytes (2 MiB)** são validados por conteúdo e decodificação, com limites de dimensões e acesso por chamado. A V10 preserva os registros anteriores. Consulte [regras, testes e preservação dos dados](docs/HOMOLOGACAO-14.2.4.md). A próxima entrega é a 14.2.5; Etapa 15 suspensa.
+Cadastro e edição de equipamentos com código normalizado, unicidade no PostgreSQL, controle de versão e auditoria transacional. Exclusão física bloqueada para preservar o histórico. PNG/JPEG de até **2.097.152 bytes (2 MiB)** são validados por conteúdo e decodificação, com limites de dimensões e acesso por chamado. A V10 preserva os registros anteriores. Consulte [regras, testes e preservação dos dados](docs/HOMOLOGACAO-14.2.4.md). A Etapa 14.2 foi concluída; a preparação independente 15.1 está documentada abaixo.
 
 ## Etapa 14.2.5 — Rotinas e homologação de empresa
 
 Jornada integrada, backup/restauração em projetos e volumes separados, indisponibilidade controlada e manutenção local de ADMIN ativo homologados. Rotinas Windows permanentes de início, saúde, parada, diagnóstico, backup, verificação, restauração e contingência estão no [Guia operacional](docs/GUIA-OPERACIONAL.md). A V11 acrescenta identidade da instalação e auditoria técnica, sem alterar contas existentes. Recuperação emergencial foi testada somente com contas fictícias; não existe endpoint privilegiado.
 
-[Resultados, tempos e limites da homologação 14.2.5](docs/HOMOLOGACAO-14.2.5.md). Etapa 14.2 concluída dentro dos limites registrados; Etapa 15 e chatbot permanecem suspensos.
+[Resultados, tempos e limites da homologação 14.2.5](docs/HOMOLOGACAO-14.2.5.md). Etapa 14.2 concluída dentro dos limites registrados. A preparação 15.1 foi autorizada; publicação pública depende de autorização. Chatbot e demais entregas não foram iniciados.
