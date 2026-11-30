@@ -248,9 +248,9 @@ credenciais em uma intervenção autorizada.
 
 ## Demonstração independente — 15.1
 
-A preparação usa Render Free + Neon Free, banco exclusivo, dados fictícios e segredos fortes por instalação. Não habilite o seed legado para hospedagem pública. O ambiente principal e sua configuração permanecem separados.
+A demonstração autorizada está publicada em **[Meu Assistente TI · Demonstração](https://meu-assistente-ti-demo.onrender.com)**, usando Render Web Free + Neon Free, banco exclusivo, dados fictícios e segredos fortes por instalação. Não use dados reais nem habilite o seed legado. O ambiente principal e sua configuração permanecem separados. A instância gratuita suspende por inatividade e pode levar minutos para despertar.
 
-Consulte [implantação, custos e autorização](docs/IMPLANTACAO-DEMONSTRACAO.md) e [homologação real](docs/HOMOLOGACAO-15.1.md). Publicar código no GitHub não publica a aplicação. Criação de recursos externos e deploy público dependem de autorização explícita.
+Consulte [implantação, custos e acesso protegido](docs/IMPLANTACAO-DEMONSTRACAO.md) e [homologação pública e limitações](docs/HOMOLOGACAO-15.1.md). Senhas não são publicadas; o responsável as recupera pelo armazenamento DPAPI da demonstração. Auto-Deploy e Auto Sync desabilitados: publicar código no GitHub não atualiza a aplicação. Novos recursos e deploys públicos dependem de autorização explícita.
 
 ---
 
@@ -337,4 +337,4 @@ Cadastro e edição de equipamentos com código normalizado, unicidade no Postgr
 
 Jornada integrada, backup/restauração em projetos e volumes separados, indisponibilidade controlada e manutenção local de ADMIN ativo homologados. Rotinas Windows permanentes de início, saúde, parada, diagnóstico, backup, verificação, restauração e contingência estão no [Guia operacional](docs/GUIA-OPERACIONAL.md). A V11 acrescenta identidade da instalação e auditoria técnica, sem alterar contas existentes. Recuperação emergencial foi testada somente com contas fictícias; não existe endpoint privilegiado.
 
-[Resultados, tempos e limites da homologação 14.2.5](docs/HOMOLOGACAO-14.2.5.md). Etapa 14.2 concluída dentro dos limites registrados. A preparação 15.1 foi autorizada; publicação pública depende de autorização. Chatbot e demais entregas não foram iniciados.
+[Resultados, tempos e limites da homologação 14.2.5](docs/HOMOLOGACAO-14.2.5.md). Etapa 14.2 concluída dentro dos limites registrados. A demonstração independente 15.1 foi publicada após autorização final; resultados externos constam no relatório da etapa. Chatbot e demais entregas não foram iniciados.

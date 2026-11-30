@@ -2,9 +2,9 @@
 
 Registro técnico da evolução incremental do projeto **HelpDesk Pro**, organizado por etapas de implementação e validação.
 
-## Estado atual — Preparação da Etapa 15.1
+## Estado atual — Publicação e homologação da Etapa 15.1
 
-**Atualização 28/11/2026:** preparação da demonstração 15.1 autorizada, separada da instalação principal. [Hospedagem e implantação](IMPLANTACAO-DEMONSTRACAO.md), [homologação 15.1](HOMOLOGACAO-15.1.md). A criação de recursos externos e a publicação pública aguardam autorização expressa. Vídeo, LinkedIn e chatbot não iniciados. V1–V11 preservadas; V11.1 exclusiva do perfil demonstrativo. Os números abaixo são checkpoints históricos.
+**Atualização 30/11/2026:** demonstração publicada após autorização final em **[meu-assistente-ti-demo.onrender.com](https://meu-assistente-ti-demo.onrender.com)**, Render Web Free + Neon Free, sem cartão e independente do principal. 33 verificações públicas e 19 verificações após reinício aprovadas, com auditoria/persistência conferidas no PostgreSQL Neon. Despertar real após 16 min 7 s de inatividade: **159,6 s até 200/UP**, seguido de novos logins e integridade validados. Auto-Deploy Off e Auto Sync No. [Hospedagem e operação](IMPLANTACAO-DEMONSTRACAO.md), [resultados, partida fria e limites da 15.1](HOMOLOGACAO-15.1.md). Identidade visual e instalação principal preservadas. Vídeo, LinkedIn e chatbot não iniciados. V1–V11 preservadas; V11.1 exclusiva do perfil demonstrativo. Os números abaixo são checkpoints históricos.
 
 As Etapas **14.1A (instalação segura)**, **14.1B (gestão de contas e sessões)** e **14.1C (recuperação e redefinição de senhas)** estão implementadas e homologadas. Identidade pública: **Meu Assistente TI**. Suítes completas: **238 backend + 214 frontend**, sem falhas ou testes pulados na validação com PostgreSQL isolado.
 
@@ -14,7 +14,7 @@ O bootstrap administrativo padrão descrito no histórico abaixo foi substituíd
 - [Continuidade administrativa e limites da contingência](CONTINUIDADE-ADMINISTRATIVA.md).
 - [Etapa 14.2](PLANO-14.2.md), com 14.2.1–14.2.5 homologadas.
 
-Apenas a preparação 15.1 foi autorizada nesta retomada. Publicação externa exige aprovação; as demais ações da Etapa 15 permanecem suspensas. Os registros a seguir descrevem a evolução histórica e podem conter comportamentos posteriormente substituídos.
+A publicação demonstrativa 15.1 recebeu aprovação específica e foi executada. Novos recursos ou atualizações públicas continuam exigindo autorização; as demais ações da Etapa 15 permanecem suspensas. Os registros a seguir descrevem a evolução histórica e podem conter comportamentos posteriormente substituídos.
 
 ---
 

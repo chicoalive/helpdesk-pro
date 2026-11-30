@@ -1,6 +1,72 @@
-# Etapa 15.1 — Preparação da demonstração na internet
+# Etapa 15.1 — Publicação e homologação da demonstração
 
-Data: **28/11/2026**. Base publicada: e68b331. Escopo: preparação, isolamento e homologação local/CI. **Aplicação pública ainda não criada nem validada**; nenhuma conta externa, método de pagamento ou domínio foi contratado. Vídeo, LinkedIn e chatbot não iniciados.
+Preparação: **28/11/2026**, a partir de e68b331. Publicação autorizada e homologação externa: **30/11/2026**, com a versão **c18ae39**. A demonstração está disponível em **[meu-assistente-ti-demo.onrender.com](https://meu-assistente-ti-demo.onrender.com)**, separada da instalação principal. Nenhum cartão, plano pago ou domínio pago foi cadastrado. Vídeo, LinkedIn e chatbot não iniciados. Os resultados locais anteriores permanecem registrados abaixo.
+
+## Publicação real e homologação externa — 30/11/2026
+
+### Recursos efetivamente criados
+
+| Recurso | Configuração conferida no provedor |
+| --- | --- |
+| Render | Um Web Service `meu-assistente-ti-demo`, Docker, **Free: US$ 0/mês, 0,1 CPU, 512 MB**, Virginia, uma instância. Workspace Hobby, sem cartão. Nenhum PostgreSQL Render, disco persistente, réplica, preview ou recurso pago. |
+| Origem pública | `https://meu-assistente-ti-demo.onrender.com`, confirmada pelo Render; Angular e `/api` na mesma origem. Health check `/healthz`. Certificado aceito pelo cliente padrão, sem desabilitar validação TLS; HTTP redireciona para HTTPS. |
+| Neon | Projeto `meu-assistente-ti-demo`, **Free**, PostgreSQL 15 em AWS US East 1/N. Virginia; banco exclusivo `mati_demo_7daa1ffc`, um compute fixo de **0,25 CU**, suspensão após inatividade. Banco vazio confirmado antes do deploy; nenhuma importação do principal. |
+| Conexão | Endpoint direto Neon, sem pooler. `sslmode=verify-full`, truststore da JVM e `DefaultJavaSSLFactory`. Verificação independente com libpq confirmou TLS 1.3 e certificado/hostname verificados. A consulta `pg_stat_ssl` retornou false; por isso a comprovação do TLS foi feita no cliente, sem extrapolar o resultado para os enlaces internos do provedor. |
+| Atualizações | `Auto-Deploy = Off`; imediatamente após criar o Blueprint, `Auto Sync = No`, com `Sync paused` confirmado. Repositório importado pela URL pública; nenhuma instalação adicional do GitHub App ou autorização de outros repositórios foi necessária. |
+| Segredos | Novos valores exclusivos para esta instalação, gerados criptograficamente e protegidos com DPAPI/ACL do usuário Windows fora do Git. Conexão Neon também protegida. Valores privados conferidos no Render sem impressão, argumentos, arquivos de texto ou inclusão no frontend. |
+
+A ativação ocorreu somente após aprovação final do proprietário para clicar em **Deploy Blueprint**. O Blueprint criou o serviço e atualizou a referência `PUBLIC_DEMO_ORIGIN` em duas operações: a primeira tentativa foi recusada pela validação de configuração; a segunda ficou **Live**, sem alterar código ou reduzir controles. A sequência é compatível com a referência ainda não resolvida no primeiro início, mas a mensagem genérica de proteção não identifica qual campo estava inválido naquela tentativa. A origem HTTPS exata e todos os demais valores efetivos foram conferidos posteriormente. O painel registrou **2 min 49 s** para o deploy bem-sucedido; esse valor não é uma medição de despertar após inatividade.
+
+### Testes pelo endereço HTTPS real
+
+**33 verificações funcionais passaram**, seguidas de **19 verificações após reinício**. As chamadas usaram somente contas e dados fictícios no Neon, com respostas/corpos sensíveis mantidos em memória. Resultados observados:
+
+| Verificação | Resultado real |
+| --- | --- |
+| Prontidão, TLS e proxy | `/healthz` retorna 200/UP após bootstrap; tela de login 200; HTTP→HTTPS; CSP, HSTS, nosniff, DENY e Permissions-Policy presentes. |
+| Três perfis | ADMIN, TECHNICIAN e REQUESTER autenticam pela API pública e pela interface. Novas contas dos três perfis também autenticam e respeitam suas permissões. |
+| Gestão administrativa | ADMIN cadastrou os três perfis; Técnico/Solicitante recebem 403 ao listar/criar usuários, inclusive tentativa de criar ADMIN. Sem autenticação, listagem retorna 401. Respostas não incluem senha/hash ou versão interna de sessão. |
+| Equipamentos | ADMIN cadastrou um ativo fictício; Técnico não cadastra; Solicitante não acessa listagem administrativa e pode consultar os equipamentos disponíveis. |
+| Chamados | Solicitante abriu chamado de equipamento; ADMIN atribuiu Técnico; tentativa de atribuição pelo Solicitante recebeu 403. Técnico iniciou e resolveu com solução; data de resolução, prazo e situação de SLA presentes. |
+| Comentários e imagens | Comentário persistido; upload de PNG sintético e download 200, com SHA-256 dos bytes iguais. Imagem de 180×80 carregada na interface. |
+| Auditoria | Cinco eventos do chamado; auditoria transacional dos quatro cadastros com ator, destino e perfil corretos; eventos de solicitação, aprovação, emissão de autorização e redefinição de senha. |
+| Recuperação | Resposta genérica 202 para conta existente/inexistente; ADMIN autorizou a conta fictícia de teste; redefinição 200; reutilização do código 400; JWT anterior 401; nova senha permite login. Sem serviço de e-mail. |
+| Superfície pública | Swagger/OpenAPI, Actuator, manutenção, recuperação emergencial, provisionamento, `.env` e `.git/config` retornam 404 nas rotas verificadas. CORS não concede acesso à origem externa não autorizada. |
+| Reinício real no Render | Reiniciado somente o serviço demonstrativo. Três perfis continuam autenticando; solução, comentário e bytes do anexo preservados. Comparação das impressões canônicas de oito tabelas confirmou usuários, chamados, ativos, comentários, auditorias e migrações idênticos. |
+| Arquivos e identidade | HTML, JavaScript e CSS de entrada comparados em memória com os sete valores protegidos da demonstração: nenhuma correspondência. Foto `capa4.jpg` e `logo-principal.svg` baixadas do HTTPS têm os mesmos bytes dos originais locais. |
+| Logs e inspeção visual | Segredos conhecidos/JWT não encontrados nos logs de aplicação visíveis inspecionados. Login desktop 1366×768 e celular 390×844, usuários, fila/detalhe/anexo do Técnico e abertura do Solicitante inspecionados; nenhum erro/aviso no console observado. |
+
+O roteiro de homologação inicialmente enviou `AVAILABLE`, que não é um estado válido de ativo, e recebeu 400. O roteiro foi corrigido para `IN_USE`, preservando os usuários já criados e sem duplicações. Não foi necessária mudança na aplicação.
+
+<!-- PUBLIC_COLD_START_RESULT -->
+**Partida após suspensão natural:** nenhuma requisição do agente à aplicação entre 19h38min24s e 19h54min31s (Brasília), total de **967 s, ou 16 min 7 s**, com a aba de teste fechada e sem keep-alive artificial. A primeira sondagem HTTPS começou às 19h54min31s; `/healthz` retornou **200/UP, com `X-Environment: public-demo`, após 159,6 s (aproximadamente 2 min 40 s)**, às 19h57min11s. Os logs confirmaram nova instância e novo início do Spring Boot. Sete tentativas tiveram timeout de 20 s enquanto o serviço despertava; a oitava obteve a prontidão, sem desabilitar TLS. Essa é a medição externa deste teste, não uma garantia de tempo máximo para outras partidas.
+<!-- /PUBLIC_COLD_START_RESULT -->
+
+Após o despertar, as 19 verificações de leitura/autenticação foram repetidas com sucesso: três logins válidos, permissões preservadas, solução/comentário/anexo acessíveis e impressões canônicas das oito tabelas iguais ao estado anterior ao reinício. Nenhum cadastro ou redefinição adicional foi realizado nessa repetição.
+
+A [CI da versão implantada c18ae39](https://github.com/chicoalive/helpdesk-pro/actions/runs/46154924833) foi reconferida: `build-and-test`, `operations-windows` e `public-demo-isolated` concluídos com sucesso, mantendo a referência de **544 testes backend, 250 frontend e 11 verificações Windows**. O build real no Render também passou. A publicação não exigiu alteração de código, migração adicional ou redesenho; nesta homologação foram atualizados somente README, este relatório, guia de implantação e ROADMAP.
+
+### Persistência e isolamento
+
+Estado fictício após os testes e reinício: **7 usuários ativos (2 ADMIN), 4 chamados, 4 ativos de TI, 3 comentários, 2 anexos (1.006 bytes), 5 auditorias de chamados, 8 auditorias de usuários e 1 auditoria de ativo**. Os quatro usuários adicionais são identificados como homologação/recuperação fictícia; nenhum foi criado no principal. Todos os e-mails do Neon terminam em `@demo.example`. Marcador da instalação coincide com o DeploymentId protegido; V1–V11 e V11.1 aplicadas com sucesso.
+
+Oito impressões canônicas antes/depois do reinício coincidem. A consulta de auditoria confirmou quatro operações `USER_CREATED`, com administrador responsável e perfis corretos. As outras quatro são `PASSWORD_RECOVERY_REQUESTED`, `PASSWORD_RECOVERY_APPROVED`, `PASSWORD_RESET_AUTHORIZATION_ISSUED` e `PASSWORD_RESET_COMPLETED`. Nenhuma senha, hash, JWT ou autorização foi incluída neste relatório.
+
+A verificação do principal após os testes confirmou **5 usuários (4 ativos, 2 registros ADMIN/1 ativo), 7 chamados, 4 ativos, 21 auditorias de chamados, 1 auditoria administrativa, 0 comentários e 1 anexo de 185 bytes**, com registros históricos idênticos. Administrador Principal autentica (200), administrador antigo inativo é recusado (401), V1–V11 e volume/contêiner PostgreSQL preservados. Seed false; aplicação somente em localhost; backups e DPAPI principal iguais e recuperáveis. Não houve atualização de imagem, migração, alteração de conta ou reinício do principal durante a publicação.
+
+A comparação adicional dos bundles públicos com novas leituras de segredos reais foi **bloqueada pela revisão automática de segurança**, respeitada sem contorno. A inspeção de arquivos públicos utilizou somente segredos da demonstração. O isolamento também foi verificado no manifesto, valores de runtime e lista permitida do `.dockerignore`; não foram fornecidos segredos/configurações/backup do principal ao Render ou ao Neon. Essa inspeção não equivale a uma auditoria dos sistemas internos dos provedores.
+
+### Custos e limites observados
+
+Render: plano Free selecionado, uma instância; **No card on file**, total acumulado e projetado **US$ 0,00**. Na consulta após os testes, o painel indicava 0,25 h/750 h, 1 min/500 min de pipeline e tráfego ainda arredondado em 0 MB/5 GB. Contadores podem ter atraso. Neon confirmou **Free Plan / Current plan / US$ 0/mês**; adicional de US$ 5 não ativado, nenhum cartão ou crédito de AI Gateway adicionado. Não foram selecionados upgrades, discos, domínios ou outros recursos pagos.
+
+Não há SLA comercial. Manter as cotas monitoradas e jamais adicionar cartão/upgrade para contorná-las sem nova autorização. O endpoint Neon exige senha/TLS; rede privada/IP allowlist não foi contratada. A superfície pública da aplicação não contém função de recuperação emergencial.
+
+### Limitações registradas
+
+- Em 390 px, o cabeçalho de usuários com o nome fictício longo produziu documento de 404 px; abertura do Solicitante, 391 px. Login sem excesso horizontal. Formulários e fluxos foram acessíveis, mas há pequeno acabamento responsivo pendente; a identidade aprovada não foi redesenhada.
+- Nginx em usuário sem privilégios emite aviso ao tentar abrir o log padrão antes de ler a configuração; durante o boot Java ocorrem erros transitórios de upstream no health check. O serviço só foi considerado pronto após 200/UP. Não foi observado segredo nesses logs. Nenhum controle foi desabilitado para remover os avisos.
+- O Free pode suspender, limitar recursos ou ficar indisponível. Não usar para dados reais; conservar os meios protegidos de acesso. Encerramento/suspensão e recuperação das credenciais estão no guia de implantação.
 
 ## Hospedagem escolhida
 
@@ -66,11 +132,13 @@ Comparação canônica dos registros históricos e verificações de backup/cred
 - Backups validados continuam disponíveis com hashes iguais; arquivo DPAPI principal permanece igual e recuperável. Nenhuma credencial, backup ou configuração privada copiados para a demonstração/Git.
 - Revisão de arquivos candidatos ao Git e comparação em memória com segredos reais locais não encontraram correspondências. .gitignore já protege os formatos privados; .dockerignore impede sua entrada no contexto da imagem.
 
-## Pendências para publicação real
+## Checklist histórico da preparação para publicação
 
-1. **Autorização explícita** para usar/criar contas Neon Free e Render Hobby/Free, conectar apenas este repositório e publicar a demonstração fictícia no subdomínio gratuito. Se houver pedido de cartão, plano pago ou permissão adicional, parar essa ação.
-2. Criar banco Neon vazio e independente e configurar os segredos de runtime no painel protegido; não importar .env, backup, conta ou DPAPI principal. Reimplantações do mesmo banco mantêm seu DeploymentId; gerar novo UUID é para nova instalação, não para redefinir contas existentes.
-3. Executar deploy manual e validar no endereço externo **TLS/HTTPS real, CORS, regiões, cold start, cotas, três perfis, funcionalidades e persistência**. Ainda não há evidência de deploy público ou disponibilidade dos provedores para esta conta.
+Os itens 1–3 abaixo foram executados na publicação autorizada de 30/11/2026, conforme os resultados externos no início deste relatório. O item 4 é uma obrigação operacional contínua. O texto registra o estado da preparação de 28/11/2026, anterior à criação das contas e recursos.
+
+1. **Autorização explícita recebida**, incluindo aprovação final antes de clicar em Deploy Blueprint. Nenhum cartão/plano pago ou permissão adicional contratado.
+2. **Banco Neon independente criado e verificado vazio**, segredos protegidos e configurados no runtime; nenhuma importação do principal. Reimplantações do mesmo banco mantêm seu DeploymentId; novo UUID é para nova instalação, não para redefinir contas existentes.
+3. **Deploy manual executado**, com resultados reais de TLS/HTTPS, CORS, regiões, cotas, três perfis, funcionalidades, reinício e persistência registrados no início deste relatório. A medição de partida fria possui registro próprio, separado dos tempos locais/CI e do deploy.
 4. Conservar meios protegidos de acesso à demo e acompanhar cotas. O Free pode suspender e não substitui infraestrutura comercial ou backup independente. Não aumentar plano, adicionar cartão, abrir túnel para o principal ou habilitar seed legado para contornar limitações.
 
-Publicar código e documentação no GitHub faz parte desta entrega; publicar a aplicação exige a autorização acima. As etapas seguintes permanecem fora do escopo.
+Publicar código e documentação no GitHub faz parte desta entrega; a autorização pública foi concedida somente à demonstração descrita. Novos deploys/recursos exigem autorização e as etapas seguintes permanecem fora do escopo.

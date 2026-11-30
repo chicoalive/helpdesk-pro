@@ -1,6 +1,38 @@
 # Demonstração independente — Etapa 15.1
 
-Consulta de preços e limites: **28/11/2026**. Preparação autorizada; criação de contas externas, concessão de acesso ao GitHub e publicação da aplicação exigem autorização explícita do proprietário. Nenhum recurso externo foi criado nesta preparação. Não usar dados reais, backups ou credenciais da instalação principal.
+Consulta inicial de preços e limites: **28/11/2026**. **Publicação real autorizada em 30/11/2026:** [Meu Assistente TI · Demonstração](https://meu-assistente-ti-demo.onrender.com), Render Web Free + Neon Free, sem cartão. Condições gratuitas e valores efetivos conferidos nos painéis. Resultados e limites em [HOMOLOGACAO-15.1.md](HOMOLOGACAO-15.1.md). A instalação principal continua independente. Não usar dados reais, backups ou credenciais da instalação principal. Novos recursos, permissões, planos ou futuras publicações continuam exigindo autorização.
+
+## Operação da demonstração publicada
+
+- Render: serviço `meu-assistente-ti-demo`, Docker Free, Virginia, uma instância de 0,1 CPU/512 MB; mesma origem HTTPS para Angular e `/api`; health check `/healthz`.
+- Neon: projeto `meu-assistente-ti-demo`, PostgreSQL 15 Free, AWS N. Virginia, banco exclusivo `mati_demo_7daa1ffc`, conexão direta com TLS verificado, compute fixo de 0,25 CU. Nenhum backup do principal foi importado.
+- **Auto-Deploy Off** no serviço e **Auto Sync No** no Blueprint, verificados após a criação. O código implantado é `c18ae39`; commits posteriores de documentação não autorizam nem provocam atualização pública.
+- Seed antigo false; `prod,public-demo` e `APP_PUBLIC_DEMO_ENABLED=true` explícitos. Segredos somente em variáveis privadas de runtime. Não substituir o DeploymentId, banco ou senhas para reiniciar/reimplantar a mesma instalação.
+- A importação usou a URL pública deste repositório, sem conceder acesso adicional a outros repositórios. Não é necessário instalar o GitHub App para repetir esse fluxo manual.
+
+### Acesso e credenciais fictícias
+
+Contas iniciais: `administrador@demo.example` (ADMIN), `tecnico@demo.example` (TECHNICIAN), `solicitante@demo.example` (REQUESTER). Senhas distintas e exclusivas não são publicadas. A homologação acrescentou quatro contas fictícias identificadas como teste e cujas credenciais também permanecem protegidas.
+
+No mesmo usuário Windows utilizado na instalação, o arquivo da nuvem fica em `$env:LOCALAPPDATA\MeuAssistenteTI\public-demo-cloud\public-demo-ID.clixml`. Use o caminho registrado pelo instalador para **esta** demonstração; não use o DPAPI da instalação principal nem um arquivo de outro laboratório. Para copiar a senha sem imprimi-la:
+
+```powershell
+$arquivoDemo = Join-Path $env:LOCALAPPDATA 'MeuAssistenteTI\public-demo-cloud\public-demo-ID.clixml'
+pwsh -File deployment/public-demo/Copy-PublicDemoSecret.ps1 -ProtectedFile $arquivoDemo -Key PUBLIC_DEMO_ADMIN_PASSWORD
+# Cole exclusivamente no login HTTPS autorizado; depois:
+Set-Clipboard -Value $null
+```
+
+Substitua `ID` pelo identificador do arquivo protegido registrado na implantação. Para Técnico/Solicitante, troque a chave por `PUBLIC_DEMO_TECHNICIAN_PASSWORD`/`PUBLIC_DEMO_REQUESTER_PASSWORD`. O utilitário recusa histórico/sincronização de clipboard habilitados. Não imprimir valores, enviar ao chat, registrar transcrição ou salvar texto sem proteção. DPAPI depende do usuário Windows; perda do arquivo/perfil não é resolvida pelo bootstrap e não habilita manutenção HTTP pública.
+
+### Consumo, suspensão e encerramento
+
+1. **Render → Workspace → Billing:** acompanhar Free Instance Hours (750 h), Included Bandwidth (5 GB), Pipeline Minutes (500 min), cartão ausente e total em US$ 0. **Serviço → Compute:** manter Free e uma instância; não selecionar upgrade/autoscaling. **Serviço → Settings:** conferir Auto-Deploy Off. **Blueprint → Settings:** conferir Auto Sync No.
+2. **Neon → projeto → Usage e Billing:** manter Free e compute 0,25 CU; acompanhar compute, armazenamento e transferência. Contadores podem ter atraso. Não ativar o adicional pago, créditos, upgrade ou método de pagamento. O banco permanece enquanto o compute suspende; guardar somente dados fictícios.
+3. Para pausar, **Render → serviço → Settings → Suspend Web Service**. Isso não apaga o banco Neon. Confirmar o serviço certo; não usar scripts/Compose do principal para controlar a nuvem. O Neon suspende compute após inatividade.
+4. Para encerrar definitivamente, revisar/exportar apenas os dados fictícios que deseja conservar e, mediante autorização específica, desconectar o Blueprint e excluir o serviço Render e o projeto Neon **da demonstração**. Exclusão do projeto remove o banco e exige confirmação; não realizar como rotina de manutenção. Nunca selecionar projetos/volumes/backups principais. Remover segredos privados da demonstração somente após confirmar que não serão mais necessários.
+
+Não utilizar pings para impedir a suspensão gratuita. Uma partida fria pode demorar minutos; a medição externa e as limitações visuais estão no relatório. Recuperação normal continua manual, com verificação de identidade e autorização temporária por ADMIN; não há integração de e-mail.
 
 ## Escolha e alternativas
 
@@ -97,6 +129,6 @@ A URL usa verificação de certificado **e hostname** com truststore da JVM; nã
 - Reinícios e suspensão mantêm o banco Neon; arquivos locais do Render são descartáveis. Antes de mudança de versão, exportar somente dados fictícios para armazenamento protegido externo; nunca sincronizar com backups principais. Não tratar o Free como backup de empresa.
 - Não cadastrar cartão para contornar quotas nem aumentar plano automaticamente. Manter **Auto Deploy Off** no serviço e **Auto Sync No** no Blueprint; publicação de código no GitHub não autoriza atualização da aplicação pública.
 
-## Estado real e aprovação pendente
+## Estado real e autorizações futuras
 
-Resultados locais em [HOMOLOGACAO-15.1.md](HOMOLOGACAO-15.1.md). Nenhuma validação local comprova TLS, região, cota, persistência ou disponibilidade efetiva de uma conta Neon/Render que ainda não foi criada. A próxima intervenção indispensável é a autorização de publicação descrita no passo 1, seguida de login pessoal nos provedores se solicitado.
+Resultados locais e externos em [HOMOLOGACAO-15.1.md](HOMOLOGACAO-15.1.md). A publicação acima foi autorizada e executada nos provedores reais; testes locais não substituem os testes externos. O roteiro de nova instalação continua válido e exige autorização própria para criar/publicar novos recursos. Publicar documentação no GitHub não autoriza deploy automático nem recursos pagos.
